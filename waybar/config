@@ -10,7 +10,7 @@
         "return-type": "json",
         "interval": 5,
         "signal": 9,
-        "on-click": "~/dotfiles/scripts/idle-toggle.sh toggle"
+        "on-click": "sleep 0.15 && ~/dotfiles/scripts/idle-toggle.sh toggle"
     },
     "sway/workspaces": {
         "disable-scroll": true,

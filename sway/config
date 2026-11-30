@@ -119,8 +119,8 @@ bindsym $mod+w kill
 bindsym $mod+Shift+z mark "zen-sp", move scratchpad
 bindsym $mod+z [con_mark="zen-sp"] scratchpad show
 
-bindsym $mod+space exec $proxy $menu
-bindsym $mod+Shift+space exec $menu
+bindsym $mod+space exec $menu
+bindsym $mod+Shift+space exec $proxy $menu
 bindsym $mod+Return fullscreen
 
 # Drag floating windows by holding down $mod and left mouse button.

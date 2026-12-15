@@ -25,6 +25,7 @@ tmux/plugins
 pi/agent/sessions
 pi/agent/auth.json
 pi/agent/npm
+agent/pi/extensions/orca-*.ts
 
 # pi-unipi extension project state (migration ledger, per-project overrides)
 .unipi/

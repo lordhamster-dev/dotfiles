@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "Agent picker",
+  "overlay": { "kind": "popup", "at": "top", "offset": 40, "width": 660, "height": 0.8 }
+}

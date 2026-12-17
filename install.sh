@@ -41,13 +41,13 @@ create_symlink() {
 create_child_symlinks() {
     local src_dir=$1
     local dest_dir=$2
+    local src dest target
 
     mkdir -p "$dest_dir"
 
     for dest in "$dest_dir"/*; do
         [ -L "$dest" ] || continue
 
-        local target
         target=$(readlink "$dest")
 
         case "$target" in
@@ -65,6 +65,38 @@ create_child_symlinks() {
     done
 }
 
+install_herdr() {
+    local src="$HOME/dotfiles/herdr-app"
+    local dest="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
+    local keys="$dest/keys.json"
+    local file tmp
+
+    # Herdr writes generated files into each mod directory. Link only our files.
+    for file in "$src"/mods/*/{main.js,mod.json} "$src"/mods/tmux-prefix/ssh-picker.sh; do
+        create_symlink "$file" "$dest/${file#"$src"/}" || return 1
+    done
+
+    # A new installation needs a complete keymap. Merge only the prefix on upgrades.
+    if [ ! -e "$keys" ] && [ ! -L "$keys" ]; then
+        cp "$src/keys.json" "$keys"
+        return
+    fi
+    if ! command -v jq >/dev/null; then
+        echo "Herdr modules installed. Install jq and rerun to merge Ctrl+S." >&2
+        return 0
+    fi
+    if jq -e '.global["ctrl-s"] == "mod.open:tmux-prefix"' "$keys" >/dev/null; then
+        return 0
+    fi
+
+    tmp=$(mktemp "$dest/keys.json.XXXXXX") || return 1
+    if ! jq -e '.global["ctrl-s"] = "mod.open:tmux-prefix"' "$keys" > "$tmp"; then
+        rm -f "$tmp"
+        return 1
+    fi
+    backup_existing "$keys" && mv "$tmp" "$keys"
+}
+
 common_links() {
     create_symlink ~/dotfiles/.gitconfig ~/.gitconfig
     create_symlink ~/dotfiles/zsh/.zshrc ~/.zshrc
@@ -72,8 +104,7 @@ common_links() {
     create_symlink ~/dotfiles/tmux ~/.config/tmux
     create_symlink ~/dotfiles/nvim ~/.config/nvim
     create_symlink ~/dotfiles/yazi ~/.config/yazi
-    create_symlink ~/dotfiles/agent/skills ~/.pi/agent/skills
-    create_symlink ~/dotfiles/agent/skills ~/.dsh/skills
+    create_child_symlinks ~/dotfiles/agent/skills ~/.agents/skills
     create_symlink ~/dotfiles/agent/pi/extensions ~/.pi/agent/extensions
     create_symlink ~/dotfiles/agent/pi/keybindings.json ~/.pi/agent/keybindings.json
     create_symlink ~/dotfiles/agent/pi/web-search.json ~/.pi/agent/web-search.json
@@ -111,6 +142,7 @@ echo "Creating symlinks..."
 
 # Create common links
 common_links
+install_herdr || exit 1
 
 # Create sync links
 sync_links

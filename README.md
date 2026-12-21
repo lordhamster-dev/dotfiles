@@ -19,7 +19,7 @@ This repository contains my personal dotfiles and configuration for various tool
 ## Included Configurations
 
 - Shell: Zsh with custom prompt and aliases
-- Editor: Neovim with plugins and custom settings
+- Editor: Neovim 0.13+ with plugins and custom settings. Use `:packupdate` and `:packdel` to manage plugins.
 - Terminal: Kitty with themes and keybindings
 - Window Manager: Sway (Linux) / Aerospace (macOS)
 - System Utilities: Various productivity tools

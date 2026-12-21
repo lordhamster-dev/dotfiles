@@ -53,8 +53,8 @@ vim.api.nvim_create_autocmd("FileType", {
       return
     end
 
-    local ok_add = pcall(vim.treesitter.language.add, lang)
-    if not ok_add then
+    local ok, loaded = pcall(vim.treesitter.language.add, lang)
+    if not ok or not loaded then
       return
     end
 

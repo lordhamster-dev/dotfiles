@@ -187,7 +187,7 @@ local function create_result_window(content)
   vim.cmd("split")
   local win = vim.api.nvim_get_current_win()
   vim.api.nvim_win_set_buf(win, buf)
-  vim.api.nvim_win_set_height(win, config.height)
+  vim.api.nvim_win_resize(win, -1, config.height, {})
 end
 
 -- 主查询函数

@@ -17,10 +17,6 @@
       "rev": "7f8537e70f0ea1210f9acbbfc4640141105cdc78",
       "src": "https://github.com/dmtrKovalenko/fff"
     },
-    "fff.nvim": {
-      "rev": "7f8537e70f0ea1210f9acbbfc4640141105cdc78",
-      "src": "https://github.com/dmtrKovalenko/fff.nvim"
-    },
     "gitsigns.nvim": {
       "rev": "5be654f2232c10ddcad19c1607a67b6b4b78fc29",
       "src": "https://github.com/lewis6991/gitsigns.nvim"

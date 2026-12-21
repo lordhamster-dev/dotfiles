@@ -91,6 +91,13 @@ vim.lsp.config("lua_ls", {
   },
 })
 
+-- Use the same position encoding as Pyright in shared Python buffers.
+vim.lsp.config("ruff", {
+  capabilities = {
+    general = { positionEncodings = { "utf-16" } },
+  },
+})
+
 vim.lsp.config("pyright", {
   settings = {
     pyright = {

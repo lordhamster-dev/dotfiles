@@ -98,7 +98,7 @@ local function fold_virt_text(start_text, lnum)
 		return start_text
 	end
 
-	local ok, captures = pcall(vim.treesitter.get_captures_at_pos, 0, lnum, 0)
+	local ok, captures = pcall(vim.treesitter.get_captures, 0, { lnum, 0 })
 	local capture = ok and captures and captures[#captures]
 	if not capture then
 		return start_text

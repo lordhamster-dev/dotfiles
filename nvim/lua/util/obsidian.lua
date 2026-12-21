@@ -43,8 +43,9 @@ function M.get_os()
   if vim.fn.has("win32") == 1 then
     this_os = M.OSType.Windows
   else
-    local sysname = vim.loop.os_uname().sysname
-    local release = vim.loop.os_uname().release:lower()
+    local uname = vim.uv.os_uname()
+    local sysname = uname.sysname
+    local release = uname.release:lower()
     if sysname:lower() == "linux" and string.find(release, "microsoft") then
       this_os = M.OSType.Wsl
     else

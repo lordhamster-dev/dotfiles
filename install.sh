@@ -75,6 +75,12 @@ install_herdr() {
     for file in "$src"/mods/*/{main.js,mod.json} "$src"/mods/tmux-prefix/ssh-picker.sh; do
         create_symlink "$file" "$dest/${file#"$src"/}" || return 1
     done
+    create_symlink "$src/layouts/main-glass.json" "$dest/layouts/main-glass.json" || return 1
+
+    # Seed the first launch only. Herdr owns subsequent layout choices and history.
+    if [ ! -e "$dest/shared.json" ] && [ ! -L "$dest/shared.json" ]; then
+        printf '%s\n' '{"layout":"main-glass"}' > "$dest/shared.json" || return 1
+    fi
 
     # A new installation needs a complete keymap. Merge only the prefix on upgrades.
     if [ ! -e "$keys" ] && [ ! -L "$keys" ]; then

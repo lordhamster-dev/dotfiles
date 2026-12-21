@@ -1,10 +1,11 @@
 // tmux-style prefix for Herdr. Bind ctrl-s to `mod.open:tmux-prefix`.
 // Press ctrl-s, then the tmux key: \ - h j k l z x c n p a f g v , & s 1-9 { }
+// ctrl-s space toggles to the previously focused tab (MRU).
 // The popup is invisible and only captures the second key.
 
 import { View } from "gpui-kit";
 import { v_flex } from "gpui-base";
-import { run, props, closeOverlay, focused, spaces, terminals, appHome, home, hc, notify } from "herdr";
+import { run, props, closeOverlay, focused, spaces, terminals, appHome, home, hc, notify, shared } from "herdr";
 
 function actionFor(e) {
   const key = String(e.key ?? "").toLowerCase();
@@ -15,6 +16,7 @@ function actionFor(e) {
   const extra = (mods.control ? 1 : 0) + (mods.alt ? 1 : 0) + (mods.super ? 1 : 0);
   if (extra > 0) return null;
 
+  if (candidates.has(" ") || candidates.has("space")) return ["@toggle-tab", {}];
   if (candidates.has("\\")) return ["pane.split", { direction: "right" }];
   if (candidates.has("-")) return ["pane.split", { direction: "down" }];
   if (candidates.has("h")) return ["pane.go", { direction: "left" }];
@@ -39,6 +41,17 @@ function actionFor(e) {
     if (candidates.has(String(i))) return ["tab.select", { index: i }];
   }
   return null;
+}
+
+function toggleLastTab() {
+  const current = focused()?.tab;
+  const history = shared("tab-history.mru");
+  if (!current || !Array.isArray(history) || history[0] !== current) return;
+
+  // Closing or settling a background tab doesn't change focus.
+  const live = new Set(spaces().flatMap(s => s.tabs.filter(t => !t.settled).map(t => t.id)));
+  const target = history.find(id => id !== current && live.has(id));
+  if (target) run("tab.select", { id: target });
 }
 
 export default class TmuxPrefix extends View {
@@ -74,7 +87,8 @@ export default class TmuxPrefix extends View {
       return;
     }
     closeOverlay(p.overlay);
-    run(name, args);
+    if (name === "@toggle-tab") toggleLastTab();
+    else run(name, args);
   }
 
   openPopup(cx, title, cwd, argv) {

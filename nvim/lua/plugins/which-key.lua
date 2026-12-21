@@ -34,6 +34,11 @@ require("which-key").add({
   { "c", '"_c', desc = "c without copying into register" },
 
   -- Window
+  { "<C-h>", "<cmd>wincmd h<CR>", desc = "Focus left window" },
+  { "<C-j>", "<cmd>wincmd j<CR>", desc = "Focus lower window" },
+  { "<C-k>", "<cmd>wincmd k<CR>", desc = "Focus upper window" },
+  { "<C-l>", "<cmd>wincmd l<CR>", desc = "Focus right window" },
+  { "<C-\\>", "<cmd>wincmd p<CR>", desc = "Focus previous window" },
   { "<C-w>\\", ":vsp<CR>", desc = "Split windown vertically" },
   { "<C-w>-", ":sp<CR>", desc = "Split windown horizontally" },
   { "<C-d>", "<C-d>zz", desc = "Scroll down and center" },

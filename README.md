@@ -52,7 +52,7 @@ Super+Shift+W toggles tabbed display for the current column.
 | F / M / Shift+F | Toggle floating / fullscreen / maximize |
 | V / Shift+V | Clipboard / switch focus between floating and tiled windows |
 | Grave / E / C | Quick terminal / Dolphin / calculator |
-| S / Shift+S | Control center / DMS settings |
+| S | DMS settings |
 | B / Shift+N | Wallpaper / notifications |
 | P / Alt+I | Power menu / toggle idle inhibition |
 | A / Shift+A | Annotate a region in Satty / screenshot window |

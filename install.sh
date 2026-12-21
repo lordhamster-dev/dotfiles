@@ -133,6 +133,11 @@ linux_links() {
     create_symlink ~/dotfiles/fontconfig ~/.config/fontconfig
     create_symlink ~/dotfiles/kitty ~/.config/kitty
     create_symlink ~/dotfiles/niri/config.kdl ~/.config/niri/config.kdl
+    # Prefer Dolphin for "Show in folder" when Nautilus is also installed.
+    local dolphin_service=/usr/share/dbus-1/services/org.kde.dolphin.FileManager1.service
+    if [ -f "$dolphin_service" ]; then
+        create_symlink "$dolphin_service" "${XDG_DATA_HOME:-$HOME/.local/share}/dbus-1/services/org.freedesktop.FileManager1.service"
+    fi
     create_symlink ~/dotfiles/satty ~/.config/satty
 }
 

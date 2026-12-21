@@ -52,7 +52,9 @@ Super+Shift+W toggles tabbed display for the current column.
 | F / M / Shift+F | Toggle floating / fullscreen / maximize |
 | V / Shift+V | Clipboard / switch focus between floating and tiled windows |
 | Grave / E / C | Quick terminal / Dolphin / calculator |
-| S | DMS settings |
+| S / Shift+S / Ctrl+S | Toggle scratchpad / park focused window / remove focused window from scratchpad |
+| Comma | DMS settings |
+| Ctrl+Comma / Ctrl+Period | Pull a window into the current column / move the focused window into its own column |
 | B / Shift+N | Wallpaper / notifications |
 | P / Alt+I | Power menu / toggle idle inhibition |
 | A / Shift+A | Annotate a region in Satty / screenshot window |

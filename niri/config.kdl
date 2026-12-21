@@ -87,7 +87,10 @@ binds {
     Mod+V repeat=false hotkey-overlay-title="Clipboard" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
     Mod+B repeat=false hotkey-overlay-title="Wallpaper" { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
     Mod+Shift+N repeat=false hotkey-overlay-title="Notifications" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
-    Mod+S repeat=false hotkey-overlay-title="DMS settings" { spawn "dms" "ipc" "call" "settings" "open"; }
+    Mod+S repeat=false hotkey-overlay-title="Toggle scratchpad" { spawn "dms" "ipc" "call" "scratchpad" "toggle" ""; }
+    Mod+Shift+S repeat=false hotkey-overlay-title="Move to scratchpad" { spawn "dms" "ipc" "call" "scratchpad" "move" ""; }
+    Mod+Ctrl+S repeat=false hotkey-overlay-title="Restore from scratchpad" { spawn "dms" "ipc" "call" "scratchpad" "restore"; }
+    Mod+Comma repeat=false hotkey-overlay-title="DMS settings" { spawn "dms" "ipc" "call" "settings" "open"; }
     Mod+P repeat=false hotkey-overlay-title="Power menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Mod+Alt+I repeat=false hotkey-overlay-title="Toggle idle inhibitor" { spawn "dms" "ipc" "call" "inhibit" "toggle"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: Dux Shell" { spawn "dms" "ipc" "call" "lock" "lock"; }
@@ -180,8 +183,8 @@ binds {
     Mod+Shift+9 { move-column-to-workspace 9; }
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
-    Mod+Comma  { consume-window-into-column; }
-    Mod+Period { expel-window-from-column; }
+    Mod+Ctrl+Comma  { consume-window-into-column; }
+    Mod+Ctrl+Period { expel-window-from-column; }
     Mod+R { switch-preset-column-width; }
     Mod+Shift+R { switch-preset-column-width-back; }
     Mod+Ctrl+Shift+R { switch-preset-window-height; }

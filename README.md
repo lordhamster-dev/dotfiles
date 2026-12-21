@@ -43,7 +43,8 @@ Run `niri validate` after editing `niri/config.kdl`.
 
 Press Super+Space for the DMS launcher, Super+Shift+/ for help,
 Super+T for Kitty and
-Super+Tab or Super+O for the overview. Super+R cycles column widths. Super+W closes a window.
+Super+Z for the overview. Super+Tab cycles recent windows and Super+Shift+Tab cycles in reverse.
+Super+R cycles column widths. Super+W closes a window.
 Super+Shift+W toggles tabbed display for the current column.
 
 | Super + key | Action |

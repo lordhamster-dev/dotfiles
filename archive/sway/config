@@ -108,7 +108,6 @@ bindsym $mod+Shift+e exec kitty --class terminal-float -e yazi
 bindsym $mod+f floating toggle
 bindsym $mod+g layout tabbed
 bindsym $mod+Shift+g layout toggle split
-bindsym $mod+n exec kitty --class terminal-float -e ncmpcpp
 bindsym $mod+q exec ~/dotfiles/scripts/record-screen.sh toggle
 bindsym $mod+Shift+s mark "generic-sp", move scratchpad
 bindsym $mod+s [con_mark="generic-sp"] scratchpad show

@@ -107,7 +107,6 @@ common_links() {
     create_symlink ~/dotfiles/.gitconfig ~/.gitconfig
     create_symlink ~/dotfiles/zsh/.zshrc ~/.zshrc
     create_symlink ~/dotfiles/starship/starship.toml ~/.config/starship.toml
-    create_symlink ~/dotfiles/tmux ~/.config/tmux
     create_symlink ~/dotfiles/nvim ~/.config/nvim
     create_symlink ~/dotfiles/yazi ~/.config/yazi
     create_child_symlinks ~/dotfiles/agent/skills ~/.agents/skills
@@ -133,12 +132,7 @@ linux_links() {
     create_symlink ~/dotfiles/zsh/.zprofile ~/.zprofile
     create_symlink ~/dotfiles/fontconfig ~/.config/fontconfig
     create_symlink ~/dotfiles/kitty ~/.config/kitty
-    create_symlink ~/dotfiles/sway ~/.config/sway
-    create_symlink ~/dotfiles/waybar ~/.config/waybar
-    create_symlink ~/dotfiles/mako ~/.config/mako
-    create_symlink ~/dotfiles/mpd ~/.config/mpd
-    create_symlink ~/dotfiles/ncmpcpp ~/.config/ncmpcpp
-    create_symlink ~/dotfiles/fuzzel ~/.config/fuzzel
+    create_symlink ~/dotfiles/niri/config.kdl ~/.config/niri/config.kdl
     create_symlink ~/dotfiles/satty ~/.config/satty
 }
 

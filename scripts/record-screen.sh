@@ -1,36 +1,37 @@
 #!/bin/bash
+set -eu
 
-RECORD_DIR="$HOME/Videos"
-PIDFILE="/tmp/wf-recorder.pid"
-mkdir -p "$RECORD_DIR"
+unit=dotfiles-screen-recording.service
+
+recording() {
+    systemctl --user is-active --quiet "$unit"
+}
 
 start_recording() {
-    FILENAME="$RECORD_DIR/recording_$(date +%Y%m%d_%H%M%S).mp4"
-    wf-recorder -a -g "$(slurp)" -f "$FILENAME" &
-    echo $!  > "$PIDFILE"
-    notify-send "🔴 开始录屏" "$FILENAME"
+    # Cancelling the region picker must never start a full-screen capture.
+    area=$(slurp) || return 0
+    [[ -n $area ]] || return 0
+    mkdir -p "$HOME/Videos"
+    file="$HOME/Videos/recording_$(date +%Y%m%d_%H%M%S).mp4"
+    if systemd-run --user --quiet --collect --unit="$unit" --service-type=exec \
+        --setenv=WAYLAND_DISPLAY --property=KillSignal=SIGINT \
+        wf-recorder -a -g "$area" -f "$file"; then
+        notify-send "🔴 开始录屏" "$file"
+    else
+        notify-send -u critical "录屏启动失败" "请检查 $unit 的日志"
+        return 1
+    fi
 }
 
 stop_recording() {
-    if [ -f "$PIDFILE" ]; then
-        kill -SIGINT "$(cat $PIDFILE)" 2>/dev/null
-        rm -f "$PIDFILE"
-        notify-send "⏹️ 录屏已停止"
-    fi
+    systemctl --user stop "$unit"
+    notify-send "⏹️ 录屏已停止" "$HOME/Videos"
 }
 
-toggle_recording() {
-    if [ -f "$PIDFILE" ] && kill -0 "$(cat $PIDFILE)" 2>/dev/null; then
-        stop_recording
-    else
-        start_recording
-    fi
-}
-
-case "$1" in
-    start) start_recording ;;
-    stop) stop_recording ;;
-    toggle) toggle_recording ;;
-    status) [ -f "$PIDFILE" ] && kill -0 "$(cat $PIDFILE)" 2>/dev/null && echo "recording" ;;
-    *) toggle_recording ;;
+case "${1:-toggle}" in
+    start) if ! recording; then start_recording; fi ;;
+    stop) if recording; then stop_recording; fi ;;
+    toggle) if recording; then stop_recording; else start_recording; fi ;;
+    status) recording && echo recording ;;
+    *) echo "Usage: $0 [start|stop|toggle|status]" >&2; exit 2 ;;
 esac
